@@ -14,17 +14,17 @@
 # The formula assumes releases are from the GitHub ironplc/ironplc repository
 # and that releases are prefixed with "v".
 class Ironplc < Formula
-    version "0.264.0"
+    version "0.265.0"
     desc "IronPLC Compiler"
     homepage "https://www.ironplc.com"
     license "MIT"
   
     if OS.mac?
-        url "https://github.com/ironplc/ironplc/releases/download/v0.264.0/ironplcc-x86_64-macos.tar.gz"
-        sha256 "d986f585b7a51f022867ea30fcdc2aa1e4144a320e059c7840c52bf1279e9b65"
+        url "https://github.com/ironplc/ironplc/releases/download/v0.265.0/ironplcc-x86_64-macos.tar.gz"
+        sha256 "59d018a4ea9870ada239a3e4ae3b75461d348f00b0e44d8a6230942fb433bb83"
     elsif OS.linux?
-        url "https://github.com/ironplc/ironplc/releases/download/v0.264.0/ironplcc-x86_64-linux-musl.tar.gz"
-        sha256 "5d56c3600722d49dcb66ec7b51e20067f027d200ffa16a93769aa05ba7bdef51"
+        url "https://github.com/ironplc/ironplc/releases/download/v0.265.0/ironplcc-x86_64-linux-musl.tar.gz"
+        sha256 "388ad04ce03803be57ebd8e267ef586cb6ea30e9519a4db0a17a59ec47376cb5"
     end
   
     def install
