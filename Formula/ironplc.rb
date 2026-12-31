@@ -8,14 +8,15 @@
 # * VERSION - the bare version number, such as 1.2.3
 # * MACARMSHA256 - the SHA256 of the macOS archive for Apple Silicon
 # * MACINTELSHA256 - the SHA256 of the macOS archive for Intel
-# * LINUXSHA256 - the SHA256 of the Linux archive
+# * LINUXARMSHA256 - the SHA256 of the Linux archive for ARM64
+# * LINUXINTELSHA256 - the SHA256 of the Linux archive for x86_64
 #
 # `just publish` in the compiler directory fills in the template.
 #
 # The formula assumes releases are from the GitHub ironplc/ironplc repository
 # and that releases are prefixed with "v".
 class Ironplc < Formula
-    version "0.266.0"
+    version "0.267.0"
     desc "IronPLC Compiler"
     homepage "https://www.ironplc.com"
     license "MIT"
@@ -24,17 +25,23 @@ class Ironplc < Formula
     # installed, so each processor gets the archive built for it.
     on_macos do
         on_arm do
-            url "https://github.com/ironplc/ironplc/releases/download/v0.266.0/ironplcc-aarch64-macos.tar.gz"
-            sha256 "46f2699ce7bdc1b7081358888c21e7e32e030b43bf45908b261dc7b43059fc98"
+            url "https://github.com/ironplc/ironplc/releases/download/v0.267.0/ironplcc-aarch64-macos.tar.gz"
+            sha256 "520764e77e80351e7539fd577c3297064dc39e267d1f24ce2333e730dd3a3e34"
         end
         on_intel do
-            url "https://github.com/ironplc/ironplc/releases/download/v0.266.0/ironplcc-x86_64-macos.tar.gz"
-            sha256 "b30a73565c6500a702789db206a4221fb7e7a68f840ebebc1441ad569c24441e"
+            url "https://github.com/ironplc/ironplc/releases/download/v0.267.0/ironplcc-x86_64-macos.tar.gz"
+            sha256 "29a9f3b65a4d3db0c31073f3980a76ccfc27be7cc50154bc36a99fba3a98bf0e"
         end
     end
     on_linux do
-        url "https://github.com/ironplc/ironplc/releases/download/v0.266.0/ironplcc-x86_64-linux-musl.tar.gz"
-        sha256 "939f4f3e9a62333e785defbe042326d9e0317f1c4287b2415f4d004dc5771650"
+        on_arm do
+            url "https://github.com/ironplc/ironplc/releases/download/v0.267.0/ironplcc-aarch64-linux-musl.tar.gz"
+            sha256 "fef88395ac73587517ae4f84753bc0b0046bf8f9ce9aa67884f6418cbd566e4e"
+        end
+        on_intel do
+            url "https://github.com/ironplc/ironplc/releases/download/v0.267.0/ironplcc-x86_64-linux-musl.tar.gz"
+            sha256 "bea3c5e4675bfe2eb9ee13764dcdfc92711a674dfe231249504aad6076f5d48b"
+        end
     end
   
     def install
